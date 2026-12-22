@@ -155,31 +155,107 @@ button { font: inherit; color: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/%3E%3C/svg%3E");
 }
 
-.address-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 4px;
-  margin-bottom: 2px;
-  box-shadow: inset 0 1px var(--hilight), inset 0 -1px var(--shadow), 0 -1px var(--shadow);
+/* ---------------- Browser chrome (coolbar, toolbar, address bar) ---------------- */
+
+.coolbar {
   flex-shrink: 0;
+  margin-bottom: 2px;
+  box-shadow: inset 0 1px var(--hilight), 0 -1px var(--shadow);
   user-select: none;
 }
-.address-bar > span:first-child { color: #000; }
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 12px;
+  box-shadow: inset 0 -1px var(--shadow), inset 0 -2px var(--hilight);
+}
+.band:last-child { box-shadow: inset 0 -1px var(--shadow); }
+/* the little ridged grip at the start of each band */
+.band::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  bottom: 4px;
+  width: 3px;
+  box-shadow: inset 1px 1px var(--hilight), inset -1px -1px var(--shadow);
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 54px;
+  height: 42px;
+  padding: 2px 6px;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.tool svg { width: 24px; height: 24px; }
+.tool:not(:disabled):hover { box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--hilight); }
+.tool:not(:disabled):active { box-shadow: inset 1px 1px var(--shadow), inset -1px -1px var(--hilight); padding: 3px 5px 1px 7px; }
+.tool:disabled { color: var(--shadow); text-shadow: 1px 1px var(--hilight); }
+.tool:disabled svg { filter: grayscale(1) contrast(0.4) brightness(1.35); }
+.tool:focus-visible { outline: 1px dotted #000; outline-offset: -3px; }
+
+.throbber {
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  box-shadow: var(--sunken-thin);
+  flex-shrink: 0;
+}
+.throbber svg { width: 26px; height: 26px; }
+.throbber.busy svg { animation: spin 0.8s steps(8) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.address-bar { gap: 6px; padding-top: 3px; padding-bottom: 3px; }
+.address-label { flex-shrink: 0; }
 .address-field {
   flex: 1;
   display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
-  height: 21px;
-  padding: 0 4px;
+  height: 22px;
+  padding: 0 0 0 4px;
   background: #fff;
   box-shadow: var(--sunken);
   white-space: nowrap;
   overflow: hidden;
 }
 .address-field svg { width: 16px; height: 16px; flex-shrink: 0; }
+#address-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.address-drop {
+  width: 16px;
+  height: 18px;
+  margin-right: 2px;
+  flex-shrink: 0;
+  background: var(--face) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E") no-repeat center;
+  box-shadow: var(--raised);
+}
+.go-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px 0 4px;
+  border: 0;
+  background: transparent;
+  flex-shrink: 0;
+}
+.go-button svg { width: 16px; height: 16px; }
+.go-button:hover { box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--hilight); }
+.go-button:active { box-shadow: inset 1px 1px var(--shadow), inset -1px -1px var(--hilight); }
 
 .window-body {
   flex: 1;
@@ -206,25 +282,23 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 4px;
 }
-.status-bar-field:first-child { flex: 2; }
+.status-bar-field:first-child { flex: 3; }
+.status-bar-small { flex: 0 0 60px; }
+.status-bar-zone { flex: 0 0 130px; }
 .status-bar-field svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-/* ---------------- About window ---------------- */
+/* ---------------- Profile panel ---------------- */
 
-.about { display: flex; gap: 16px; align-items: flex-start; }
 .portrait {
+  display: block;
   width: 150px;
   height: 150px;
   object-fit: cover;
-  flex-shrink: 0;
   padding: 2px;
   background: #fff;
   box-shadow: var(--sunken);
 }
-.about-text { min-width: 0; flex: 1; }
-.about h2 { margin: 0; font-size: 18px; }
 .subtitle { margin: 0 0 10px; }
-.about p { font-size: 13px; margin: 0 0 10px; }
 
 fieldset {
   margin: 0 0 10px;
@@ -232,8 +306,8 @@ fieldset {
   border: 0;
   box-shadow: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--shadow), inset 2px 2px var(--hilight);
 }
-legend { padding: 0 3px; background: var(--face); }
-.interests { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px 12px; font-size: 13px; }
+legend { padding: 0 3px; background: #fff; }
+.interests { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; }
 .interests li { display: flex; align-items: center; gap: 6px; }
 .interests li::before {
   content: "";
@@ -244,30 +318,47 @@ legend { padding: 0 3px; background: var(--face); }
   box-shadow: var(--sunken);
 }
 
-
-/* ---------------- Publications (Explorer) ---------------- */
+/* ---------------- Explorer window ---------------- */
 
 .explorer { padding: 0; container-type: inline-size; display: flex; }
-.explorer-inner { flex: 1; display: flex; min-height: 0; padding: 2px; }
+.explorer-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* narrow: profile on top, papers below, scrolling together */
+  min-height: 0;
+  padding: 2px;
+  overflow: auto;
+}
 
 .webview {
-  display: none;
-  width: 190px;
   flex-shrink: 0;
-  padding: 14px 12px;
-  background: linear-gradient(180deg, #fff 0, #fff 60%, #e8eef8 100%);
-  font-size: 12px;
+  padding: 14px;
+  background: linear-gradient(180deg, #fff 0, #fff 70%, #e8eef8 100%);
+  font-size: 13px;
 }
-.webview-icon { width: 48px; height: 48px; }
-.webview h2 { margin: 4px 0 6px; font-size: 20px; font-weight: bold; line-height: 1.1; }
-.webview-rule { height: 3px; margin-bottom: 12px; background: linear-gradient(90deg, #000080, #1084d0 40%, #ff9900 70%, #ffff00); }
+.webview h2 { margin: 10px 0 2px; font-size: 22px; font-weight: bold; line-height: 1.15; }
+.webview-rule { height: 3px; margin: 0 0 12px; background: linear-gradient(90deg, #000080, #1084d0 40%, #ff9900 70%, #ffff00); }
 .webview p { margin: 0 0 8px; }
 
-@container (min-width: 640px) {
-  .webview { display: block; }
+.list-header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 12px 0 2px; border-bottom: 1px solid var(--face); }
+.list-header svg { width: 32px; height: 32px; }
+.list-header h2 { margin: 0; font-size: 20px; flex: 1; }
+.list-header span { font-size: 12px; }
+
+/* wide: profile panel on the left, papers scroll on the right */
+@container (min-width: 700px) {
+  .explorer-inner { flex-direction: row; overflow: hidden; }
+  .webview { width: 280px; overflow: auto; }
+  .list { overflow: auto; }
+}
+@container (min-width: 460px) and (max-width: 699.98px) {
+  .webview { display: grid; grid-template-columns: 150px 1fr; column-gap: 16px; align-items: start; }
+  .webview .portrait { grid-row: span 4; }
+  .webview > :not(.portrait) { grid-column: 2; }
+  .webview h2 { margin-top: 0; }
 }
 
-.list { flex: 1; min-width: 0; overflow: auto; padding: 2px 12px 10px; background: #fff; font-size: 12.5px; }
+.list { flex: 1; min-width: 0; padding: 0 14px 10px; background: #fff; font-size: 12.5px; }
 .list h3 {
   margin: 12px 0 4px;
   padding: 1px 6px;
@@ -478,13 +569,14 @@ body.wm .title-bar { cursor: default; }
 @media (max-width: 899px) {
   .title-bar-controls [data-action="max"] { display: none; }
   .window { margin: 8px 6px 12px; }
-  .list { max-height: 75vh; }
   .task { flex-basis: 120px; }
 }
 
 @media (max-width: 560px) {
-  .about { flex-direction: column; align-items: center; }
-  .about-text { width: 100%; }
+  .webview .portrait { margin: 0 auto; }
+  .tool { min-width: 40px; height: 32px; padding: 2px 4px; }
+  .tool span, .tool-stop, .throbber, .status-bar-small { display: none; }
+  .status-bar-zone { flex-basis: 90px; }
   .icon { width: 64px; }
   .icon span { font-size: 11px; }
   .tray svg { display: none; }

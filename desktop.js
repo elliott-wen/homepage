@@ -61,12 +61,13 @@
     return best;
   }
 
-  function open(win) {
+  function open(win, section) {
     win.classList.remove('closed', 'minimized');
     addTask(win);
     if (body.classList.contains('wm')) place(win);
     focus(win);
-    if (!body.classList.contains('wm')) win.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var target = section ? document.getElementById(section) : win;
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function restore(win) { win.classList.remove('minimized'); focus(win); }
   function minimize(win) {
@@ -109,7 +110,7 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       closeStart();
-      open(document.getElementById(a.dataset.open));
+      open(document.getElementById(a.dataset.open), a.dataset.section);
     });
   });
 
@@ -160,26 +161,9 @@
     if (win.dataset.placed) return;
     win.dataset.placed = '1';
     var W = desktop.clientWidth, H = desktop.clientHeight;
-    var about = document.getElementById('about');
-    if (win.id === 'about') {
-      var w = Math.min(600, W - ICON_COL - 16);
-      setBox(win, ICON_COL, 12, w, null);
-    } else if (win.id === 'publications') {
-      var ax = about.offsetLeft + about.offsetWidth + 12;
-      if (W - ax - 12 >= 560) {
-        // Side by side
-        setBox(win, ax, 12, W - ax - 12, H - 24);
-      } else {
-        // Cascade below / over the About window
-        var y = about.offsetTop + about.offsetHeight + 12;
-        if (H - y < 220) y = Math.round(H * 0.4); // not enough room: overlap a little
-        var x = ICON_COL + 40;
-        setBox(win, x, y, Math.min(860, W - x - 12), H - y - 12);
-      }
-    } else {
-      var bw = Math.min(420, W - 40), bh = 260;
-      setBox(win, Math.round((W - bw) / 2), Math.round((H - bh) / 3), bw, bh);
-    }
+    var room = W - ICON_COL - 12;
+    var w = Math.min(1280, room);
+    setBox(win, ICON_COL + Math.round((room - w) / 2), 12, w, H - 24);
   }
   function setBox(win, x, y, w, h) {
     win.style.left = x + 'px';
@@ -207,9 +191,7 @@
       ['left', 'top', 'width', 'height'].forEach(function (p) { win.style[p] = ''; });
     });
     if (!body.classList.contains('wm')) return;
-    // About first so Publications can be placed next to it
-    ['about', 'publications'].forEach(function (id) {
-      var w = document.getElementById(id);
+    windows.forEach(function (w) {
       if (!w.classList.contains('closed')) place(w);
     });
   }
@@ -233,7 +215,7 @@
     userMoved = false;
     if (!wm) windows.forEach(function (win) { win.classList.remove('maximized'); });
     layoutWindows();
-    focus(document.getElementById(location.hash === '#publications' ? 'publications' : 'about'));
+    focus(windows[0]);
   }
   if (wide.addEventListener) wide.addEventListener('change', applyMode);
   else wide.addListener(applyMode);
@@ -251,6 +233,34 @@
       if (userArranged()) fitWindows();
       else layoutWindows();
     });
+  });
+
+  // ---------- Browser chrome ----------
+  var urlField = document.getElementById('address-url');
+  var statusText = document.getElementById('status-text');
+  var throbber = document.querySelector('.throbber');
+  if (location.protocol.indexOf('http') === 0) urlField.textContent = location.origin + location.pathname;
+
+  function reload() {
+    if (throbber) throbber.classList.add('busy');
+    statusText.textContent = 'Opening page ' + urlField.textContent + '...';
+    setTimeout(function () { location.reload(); }, 450);
+  }
+  document.getElementById('tool-refresh').addEventListener('click', reload);
+  document.getElementById('tool-go').addEventListener('click', reload);
+  document.getElementById('tool-home').addEventListener('click', function () {
+    document.querySelectorAll('.explorer-inner, .webview, .list').forEach(function (el) { el.scrollTop = 0; });
+    if (!body.classList.contains('wm')) document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Like an old browser: show a link's address in the status bar while hovering it.
+  var page = document.querySelector('.explorer-inner');
+  page.addEventListener('mouseover', function (e) {
+    var a = e.target.closest('a[href]');
+    if (a) statusText.textContent = a.href.replace(/^mailto:/, 'mailto:');
+  });
+  page.addEventListener('mouseout', function (e) {
+    if (e.target.closest('a[href]')) statusText.textContent = 'Done';
   });
 
   // ---------- Start menu ----------
