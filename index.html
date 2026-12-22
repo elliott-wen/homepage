@@ -18,6 +18,13 @@
     <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="17" fill="#fff" stroke="#000"/><path d="M3 8l13 10 13-10" fill="none" stroke="#000"/><path d="M3 25l10-8M29 25l-10-8" stroke="#808080"/><rect x="23" y="10" width="4" height="5" fill="#c00"/></symbol>
     <symbol id="i-scholar" viewBox="0 0 32 32"><path d="M2 12l14-7 14 7-14 7z" fill="#000080" stroke="#000"/><path d="M8 15v6c0 2 16 2 16 0v-6l-8 4z" fill="#1084d0" stroke="#000"/><rect x="27" y="12" width="2" height="9" fill="#000"/><rect x="26" y="21" width="4" height="3" fill="#c8a400"/></symbol>
     <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#1084d0"/><path d="M9 9h6v4h-3v5H8zM18 7h5v5h4v5h-6v-3h-3zM15 19h5v6h-4z" fill="#00a000"/><circle cx="16" cy="16" r="12" fill="none" stroke="#000"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M2 12l9-8v5h10v6H11v5z" fill="#3c9c3c" stroke="#000"/><path d="M4 12l6-5" stroke="#a8e0a8"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M22 12l-9-8v5H3v6h10v5z" fill="#3c9c3c" stroke="#000"/><path d="M14 6l6 5" stroke="#a8e0a8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#d02020" stroke="#000"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><rect x="3" y="2" width="15" height="20" fill="#fff" stroke="#000"/><path d="M6 6h9M6 9h9" stroke="#808080"/><path d="M19 9a7 7 0 1 1-6-1" fill="none" stroke="#2f8f2f" stroke-width="2.5"/><path d="M11 4l5 4-5 3z" fill="#2f8f2f" stroke="#000" stroke-width=".7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 12L12 3l10 9" fill="none" stroke="#000" stroke-width="2"/><path d="M5 11v11h14V11L12 5z" fill="#f2e6b0" stroke="#000"/><rect x="10" y="15" width="4" height="7" fill="#9c5a1c" stroke="#000"/><rect x="15" y="4" width="3" height="5" fill="#b03020" stroke="#000"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M2 6h7V2l6 6-6 6v-4H2z" fill="#3c9c3c" stroke="#000"/></symbol>
+    <symbol id="i-page" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#000"/><path d="M10 1v3h3" fill="none" stroke="#000"/><circle cx="8" cy="10" r="3" fill="#1084d0" stroke="#000080"/></symbol>
     <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#000"/><path d="M10 1v3h3" fill="none" stroke="#000"/><path d="M5 7h6M5 9h6M5 11h4" stroke="#000080"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#ffff00" stroke="#000"/><path d="M11 5c1 1 1 5 0 6M13 3c2 2 2 8 0 10" fill="none" stroke="#000"/></symbol>
     <symbol id="i-net" viewBox="0 0 16 16"><rect x="1" y="2" width="8" height="6" fill="#008080" stroke="#000"/><rect x="7" y="8" width="8" height="6" fill="#008080" stroke="#000"/><path d="M5 8v4h2" fill="none" stroke="#000"/></symbol>
@@ -28,27 +35,43 @@
 <main class="desktop" id="desktop">
 
   <nav class="icons" aria-label="Desktop">
-    <a class="icon" href="#about" data-open="about"><svg><use href="#i-computer"/></svg><span>About Me</span></a>
-    <a class="icon" href="#publications" data-open="publications"><svg><use href="#i-folder"/></svg><span>Publications</span></a>
+    <a class="icon" href="#about" data-open="home" data-section="about"><svg><use href="#i-computer"/></svg><span>About Me</span></a>
+    <a class="icon" href="#publications" data-open="home" data-section="publications"><svg><use href="#i-folder"/></svg><span>Publications</span></a>
     <a class="icon" href="mailto:elliott.wen@auckland.ac.nz"><svg><use href="#i-mail"/></svg><span>Email</span></a>
     <a class="icon" href="https://scholar.google.com/citations?user=0mULezkAAAAJ"><svg><use href="#i-scholar"/></svg><span>Google Scholar</span></a>
     <a class="icon" href="https://github.com/elliott-wen"><svg><use href="#i-globe"/></svg><span>GitHub</span></a>
   </nav>
 
-  <!-- About window -->
-  <section class="window" id="about" data-title="About Me" aria-labelledby="about-title">
+  <!-- The one window -->
+  <section class="window" id="home" data-title="Elliott Wen" aria-labelledby="home-title">
     <div class="title-bar">
-      <div class="title-bar-text"><svg><use href="#i-computer"/></svg><h1 id="about-title">About Me</h1></div>
+      <div class="title-bar-text"><svg><use href="#i-globe"/></svg><h1 id="home-title">Elliott Wen - Web Browser</h1></div>
       <div class="title-bar-controls">
         <button data-action="min" aria-label="Minimize"></button><button data-action="max" aria-label="Maximize"></button><button data-action="close" aria-label="Close"></button>
       </div>
     </div>
-    <div class="window-body">
-      <div class="about">
-        <img class="portrait" src="assets/img/profile.webp" alt="Photo of Elliott Wen" width="150" height="150">
-        <div class="about-text">
+    <div class="coolbar">
+      <div class="band toolbar">
+        <button class="tool" disabled><svg><use href="#i-back"/></svg><span>Back</span></button>
+        <button class="tool" disabled><svg><use href="#i-forward"/></svg><span>Forward</span></button>
+        <button class="tool tool-stop" disabled><svg><use href="#i-stop"/></svg><span>Stop</span></button>
+        <button class="tool" id="tool-refresh"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button>
+        <button class="tool" id="tool-home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <div class="throbber" aria-hidden="true"><svg><use href="#i-globe"/></svg></div>
+      </div>
+      <div class="band address-bar">
+        <span class="address-label">A<u>d</u>dress</span>
+        <span class="address-field"><svg><use href="#i-page"/></svg><span id="address-url">https://elliottwen.github.io/</span><span class="address-drop" aria-hidden="true"></span></span>
+        <button class="go-button" id="tool-go"><svg><use href="#i-go"/></svg>Go</button>
+      </div>
+    </div>
+    <div class="window-body explorer">
+      <div class="explorer-inner sunken">
+        <aside class="webview" id="about">
+          <img class="portrait" src="assets/img/profile.webp" alt="Photo of Elliott Wen" width="150" height="150">
           <h2>Elliott Wen</h2>
           <p class="subtitle">Senior Lecturer, The University of Auckland</p>
+          <div class="webview-rule"></div>
           <fieldset>
             <legend>Research interests</legend>
             <ul class="interests">
@@ -59,33 +82,13 @@
             </ul>
           </fieldset>
           <p>In my spare time I enjoy playing and reverse-engineering classic games such as MapleStory and Red Alert 2, building operating system kernels, and developing network devices.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Publications window (Explorer style) -->
-  <section class="window" id="publications" data-title="Publications" aria-labelledby="pubs-title">
-    <div class="title-bar">
-      <div class="title-bar-text"><svg><use href="#i-folder"/></svg><h1 id="pubs-title">Publications</h1></div>
-      <div class="title-bar-controls">
-        <button data-action="min" aria-label="Minimize"></button><button data-action="max" aria-label="Maximize"></button><button data-action="close" aria-label="Close"></button>
-      </div>
-    </div>
-    <div class="address-bar" aria-hidden="true">
-      <span>A<u>d</u>dress</span>
-      <span class="address-field"><svg><use href="#i-folder"/></svg>C:\My Documents\Publications</span>
-    </div>
-    <div class="window-body explorer">
-      <div class="explorer-inner sunken">
-        <aside class="webview">
-          <svg class="webview-icon"><use href="#i-folder"/></svg>
-          <h2>Publications</h2>
-          <div class="webview-rule"></div>
-          <p>Papers by Elliott Wen.</p>
-          <p>The complete list is on <a href="https://scholar.google.com/citations?user=0mULezkAAAAJ">Google Scholar</a>.</p>
         </aside>
-        <div class="list">
+        <div class="list" id="publications">
+          <div class="list-header">
+            <svg><use href="#i-folder"/></svg>
+            <h2>Publications</h2>
+            <span>Full list on <a href="https://scholar.google.com/citations?user=0mULezkAAAAJ">Google Scholar</a></span>
+          </div>
           <h3>2027</h3>
           <ul>
             <li><b>The Effects of Personalisation in Exergames: A Systematic Review</b><br>
@@ -244,7 +247,7 @@
         </div>
       </div>
     </div>
-    <div class="status-bar"><p class="status-bar-field">&nbsp;</p><p class="status-bar-field status-bar-mycomputer"><svg><use href="#i-computer"/></svg>My Computer</p></div>
+    <div class="status-bar"><p class="status-bar-field"><svg><use href="#i-page"/></svg><span id="status-text">Done</span></p><p class="status-bar-field status-bar-small">&nbsp;</p><p class="status-bar-field status-bar-zone"><svg><use href="#i-globe"/></svg>Internet</p></div>
   </section>
 
 </main>
@@ -253,8 +256,8 @@
 <div class="start-menu" id="start-menu" role="menu" aria-label="Start menu" hidden>
   <div class="start-banner" aria-hidden="true"><span><b>Elliott</b>Wen</span></div>
   <ul>
-    <li><a role="menuitem" href="#about" data-open="about"><svg><use href="#i-computer"/></svg><span><u>A</u>bout Me</span></a></li>
-    <li><a role="menuitem" href="#publications" data-open="publications"><svg><use href="#i-folder"/></svg><span><u>P</u>ublications</span></a></li>
+    <li><a role="menuitem" href="#about" data-open="home" data-section="about"><svg><use href="#i-computer"/></svg><span><u>A</u>bout Me</span></a></li>
+    <li><a role="menuitem" href="#publications" data-open="home" data-section="publications"><svg><use href="#i-folder"/></svg><span><u>P</u>ublications</span></a></li>
     <li class="sep" role="separator"></li>
     <li><a role="menuitem" href="#" id="shutdown-item"><svg><use href="#i-computer"/></svg><span>Sh<u>u</u>t Down...</span></a></li>
   </ul>
