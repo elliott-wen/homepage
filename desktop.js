@@ -186,23 +186,53 @@
     win.style.top = y + 'px';
     win.style.width = w + 'px';
     win.style.height = h == null ? '' : h + 'px';
+    // Remember the size we chose, so we can tell later if the user resized it.
+    win.dataset.w = win.offsetWidth;
+    win.dataset.h = h == null ? '' : win.offsetHeight;
+  }
+
+  // Has the visitor dragged or resized any window since our last layout?
+  function userArranged() {
+    if (userMoved) return true;
+    return windows.some(function (win) {
+      if (!win.dataset.w || win.classList.contains('closed') || win.classList.contains('minimized')) return false;
+      if (Math.abs(win.offsetWidth - win.dataset.w) > 2) return true;
+      return win.dataset.h !== '' && Math.abs(win.offsetHeight - win.dataset.h) > 2;
+    });
+  }
+
+  function layoutWindows() {
+    windows.forEach(function (win) {
+      delete win.dataset.placed;
+      ['left', 'top', 'width', 'height'].forEach(function (p) { win.style[p] = ''; });
+    });
+    if (!body.classList.contains('wm')) return;
+    // About first so Publications can be placed next to it
+    ['about', 'publications'].forEach(function (id) {
+      var w = document.getElementById(id);
+      if (!w.classList.contains('closed')) place(w);
+    });
+  }
+
+  // Keep hand-arranged windows inside the desktop: move them in and shrink if needed.
+  function fitWindows() {
+    var W = desktop.clientWidth, H = desktop.clientHeight;
+    windows.forEach(function (win) {
+      if (win.classList.contains('closed') || win.classList.contains('maximized')) return;
+      if (win.offsetWidth > W - 8) win.style.width = (W - 8) + 'px';
+      if (win.offsetHeight > H - 8) win.style.height = (H - 8) + 'px';
+      var maxX = W - win.offsetWidth, maxY = H - win.offsetHeight;
+      if (win.offsetLeft > maxX) win.style.left = Math.max(0, maxX) + 'px';
+      if (win.offsetTop > maxY) win.style.top = Math.max(0, maxY) + 'px';
+    });
   }
 
   function applyMode() {
     var wm = wide.matches;
     body.classList.toggle('wm', wm);
-    windows.forEach(function (win) {
-      delete win.dataset.placed;
-      ['left', 'top', 'width', 'height'].forEach(function (p) { win.style[p] = ''; });
-      if (!wm) win.classList.remove('maximized');
-    });
-    if (wm) {
-      // About first so Publications can be placed next to it
-      ['about', 'publications'].forEach(function (id) {
-        var w = document.getElementById(id);
-        if (!w.classList.contains('closed')) place(w);
-      });
-    }
+    userMoved = false;
+    if (!wm) windows.forEach(function (win) { win.classList.remove('maximized'); });
+    layoutWindows();
     focus(document.getElementById(location.hash === '#publications' ? 'publications' : 'about'));
   }
   if (wide.addEventListener) wide.addEventListener('change', applyMode);
@@ -211,13 +241,15 @@
   // Fonts and the photo can change the About window's height: lay out again once loaded.
   window.addEventListener('load', function () { if (!userMoved) applyMode(); });
 
-  // Keep windows reachable after the browser window is resized
+  // Follow browser window size changes: re-tile the windows, unless the visitor
+  // has arranged them by hand, in which case just keep them on screen.
+  var resizeFrame = 0;
   window.addEventListener('resize', function () {
-    if (!body.classList.contains('wm')) return;
-    windows.forEach(function (win) {
-      var maxX = desktop.clientWidth - 60, maxY = desktop.clientHeight - 20;
-      if (win.offsetLeft > maxX) win.style.left = maxX + 'px';
-      if (win.offsetTop > maxY) win.style.top = maxY + 'px';
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(function () {
+      if (!body.classList.contains('wm')) return;
+      if (userArranged()) fitWindows();
+      else layoutWindows();
     });
   });
 
