@@ -1,11 +1,11 @@
-// Blog window: open posts inside the window instead of leaving the page.
+// Blog posts open inside the main window instead of leaving the page.
 //
 // Each post is still a normal page in blog/ (for direct links and search engines).
-// Here we fetch that page and show its <article> in the Blog window, with working
-// Back / Forward / Home buttons. A post can be linked as /#blog/<name>.
+// Here we fetch that page and show its <article> in place of the blog and publication
+// lists, with working Back / Forward / Home buttons. A post can be linked as /#blog/<name>.
 export function initBlog({ win, openWindow }) {
   if (!win) return;
-  const listView = win.querySelector('.blog-page');
+  const listView = win.querySelector('.home-list');
   const postView = win.querySelector('.blog-post');
   const backBtn = win.querySelector('[data-blog="back"]');
   const fwdBtn = win.querySelector('[data-blog="forward"]');
@@ -31,10 +31,10 @@ export function initBlog({ win, openWindow }) {
     fwdBtn.disabled = !(!current && forward);
   }
   function scrollTop() {
-    win.querySelectorAll('.page-inner, .blog-page, .blog-post').forEach((el) => { el.scrollTop = 0; });
+    win.querySelectorAll('.page-inner, .home-main').forEach((el) => { el.scrollTop = 0; });
   }
 
-  function showList() {
+  function showList(hash = '') {
     if (current) forward = current;
     current = null;
     postView.hidden = true;
@@ -42,7 +42,7 @@ export function initBlog({ win, openWindow }) {
     listView.hidden = false;
     title.textContent = listTitle;
     urlField.textContent = listUrl;
-    setHash('#blog');
+    setHash(hash);
     updateButtons();
     scrollTop();
   }
@@ -146,14 +146,23 @@ export function initBlog({ win, openWindow }) {
     showPost(nameOf(a.href));
   });
 
-  backBtn.addEventListener('click', showList);
-  homeBtn.addEventListener('click', showList);
+  backBtn.addEventListener('click', () => showList());
+  homeBtn.addEventListener('click', () => showList());
+
+  // Blog / Publications shortcuts (desktop icon, Start menu): leave the post and go to that list.
+  document.querySelectorAll('[data-section]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (!current) return;
+      showList('#' + a.dataset.section);
+      document.getElementById(a.dataset.section).scrollIntoView({ block: 'start' });
+    });
+  });
   fwdBtn.addEventListener('click', () => { if (forward) showPost(forward); });
 
   // Arriving with /#blog/<name>: open the window and that post.
   const m = location.hash.match(/^#blog\/([\w-]+)$/);
   if (m) {
-    openWindow('blog');
+    openWindow('home');
     showPost(m[1]);
   }
 }

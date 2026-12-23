@@ -1,4 +1,4 @@
-/* Home page content: profile panel, publication list, and the Blog folder. */
+/* Home page content: profile panel, then the blog and publication lists (or an open post). */
 
 /* ---------- Page area inside the browser window ---------- */
 
@@ -50,7 +50,7 @@
 @container (min-width: 700px) {
   .page-inner { flex-direction: row; overflow: hidden; }
   .profile { width: 280px; overflow: auto; }
-  .publications { overflow: auto; }
+  .home-main { overflow: auto; }
 }
 /* medium: photo beside the text */
 @container (min-width: 460px) and (max-width: 699.98px) {
@@ -63,9 +63,13 @@
   .profile .portrait { margin: 0 auto; }
 }
 
+/* ---------- Right-hand column: blog list, publications, or an open post ---------- */
+
+.home-main { flex: 1; min-width: 0; background: #fff; }
+
 /* ---------- Publications ---------- */
 
-.publications { flex: 1; min-width: 0; padding: 0 14px 10px; background: #fff; font-size: 12.5px; }
+.publications { padding: 0 14px 10px; font-size: 12.5px; }
 .list-header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 12px 0 2px; border-bottom: 1px solid var(--face); }
 .list-header svg { width: 32px; height: 32px; }
 .list-header h2 { margin: 0; font-size: 20px; flex: 1; }
@@ -108,12 +112,12 @@
 }
 
 @media (max-width: 560px) {
-  .publications { padding: 2px 8px 8px; }
+  .publications, .blog-page { padding: 2px 8px 8px; }
 }
 
-/* ---------- Blog page (inside its own browser window) ---------- */
+/* ---------- Blog list (above the publications) ---------- */
 
-.blog-page { flex: 1; min-width: 0; overflow: auto; padding: 0 18px 16px; background: #fff; font-size: 13px; }
+.blog-page { padding: 0 14px 6px; font-size: 13px; }
 .blog-intro { margin: 8px 0 4px; color: #404040; }
 .post-list { margin: 0; padding: 0; list-style: none; }
 .post-list li {
@@ -138,8 +142,7 @@
 .post-list .empty { padding-left: 0; color: #404040; }
 .post-list .empty::before { display: none; }
 
-/* A post opened inside the Blog window */
-.blog-post { flex: 1; min-width: 0; overflow: auto; background: #fff; }
+/* A post opened inside the main window */
 .blog-post .article { padding: 18px 20px 32px; }
 .blog-post .page-error { padding: 16px 18px; font-size: 13px; }
 .blog-post .page-error h2 { font-size: 18px; margin: 0 0 8px; }

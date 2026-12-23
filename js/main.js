@@ -22,6 +22,6 @@ initStartMenu({
 document.querySelectorAll('.browser').forEach(initBrowser);
 
 initBlog({
-  win: document.getElementById('blog'),
+  win: document.getElementById('home'),
   openWindow: (id) => windows.open(document.getElementById(id)),
 });

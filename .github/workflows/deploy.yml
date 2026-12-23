@@ -1,23 +1,41 @@
 name: deploy
 
+# Build the minified site (scripts/build.mjs) and publish it to the gh-pages branch.
+# Pull requests only run the build, to catch errors before merging.
+
 on:
   push:
+    branches: [master]
+  pull_request:
     branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Collect site files
-        run: |
-          mkdir _site
-          cp -r index.html 404.html .nojekyll css js assets blog _site/
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install build tools
+        run: npm ci
+
+      - name: Build (bundle + minify)
+        run: npm run build
+
       - name: Deploy to gh-pages
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
