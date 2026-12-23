@@ -1,0 +1,18 @@
+{
+  "name": "Elliott Wen",
+  "authorName": "E. Wen",
+  "title": "Senior Lecturer, The University of Auckland",
+  "photo": "/assets/img/profile.webp",
+  "interests": [
+    "Software engineering",
+    "Computer science education",
+    "XR for aged care",
+    "AI compilers"
+  ],
+  "about": "In my spare time I enjoy playing and reverse-engineering classic games such as MapleStory and Red Alert 2, building operating system kernels, and developing network devices.",
+  "links": {
+    "email": "mailto:elliott.wen@auckland.ac.nz",
+    "scholar": "https://scholar.google.com/citations?user=0mULezkAAAAJ",
+    "github": "https://github.com/elliott-wen"
+  }
+}

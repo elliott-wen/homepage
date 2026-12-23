@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Lost in Traversals: Uncontrolled Resource Consumption in the Wild",
+    "authors": ["S. Rasheed", "E. Wen", "C. Ni", "J. Dietrich"],
+    "venue": "arXiv preprint arXiv:2612.25497"
+  },
+  {
+    "title": "How Much Should the AI Write? Lessons from Rewriting TeX in Rust",
+    "authors": ["E. Wen", "Y. C. Tu", "E. Tempero"],
+    "venue": "arXiv preprint arXiv:2612.21108"
+  },
+  {
+    "title": "Keep Me Updated: An Empirical Study of Third-Party Dependencies in Unity Games",
+    "authors": ["C. Ni", "J. Dietrich", "E. Wen"],
+    "venue": "arXiv preprint arXiv:2612.21120"
+  },
+  {
+    "title": "Independent Rebuilding of Rust Crates: An Empirical Study",
+    "authors": ["C. Ni", "V. Terragni", "J. Dietrich", "E. Wen"],
+    "venue": "arXiv preprint arXiv:2612.21103"
+  },
+  {
+    "title": "TMT: Runtime Backdoor Detection for Vision-Language-Action Policies on Unseen Tasks",
+    "authors": ["Z. Zhou", "J. Zhang", "H. C. Xu", "X. Zhang", "E. Wen", "J. Sun", "H. Jia"],
+    "venue": "arXiv preprint arXiv:2610.09462"
+  },
+  {
+    "title": "Evaluating 3D Locomotion and Dynamic Rest Frames in Cycling-Based VR Exergames",
+    "authors": ["D. Lange-Nawka", "E. Wen", "B. Wünsche"],
+    "venue": "IEEE ISMAR 2026"
+  },
+  {
+    "title": "Choices, Choices, Choices: Features, Datasets, and Optimisation for Speech Emotion Recognition",
+    "authors": ["A. Dunmore", "K. Gupta", "E. Wen", "A. Nassani", "R. Wang", "M. Billinghurst"],
+    "venue": "IEEE Transactions on Affective Computing"
+  },
+  {
+    "title": "Pedalling Without Penalty: Investigating the Effects of Exercise Intensity on Cybersickness in VR Cycling",
+    "authors": ["J. Tan", "C. Li", "D. Lange-Nawka", "B. Wünsche", "E. Wen"],
+    "venue": "FDG 2026 (Foundations of Digital Games)"
+  },
+  {
+    "title": "Genius-Coin: A Deployable Crypto Reward System for Student Engagement",
+    "authors": ["E. Wen", "J. O. Seo", "Y. Sun", "Y. C. Tu", "P. Denny", "G. Russello"],
+    "venue": "ACM ITiCSE 2026"
+  },
+  {
+    "title": "App-solutely Vulnerable: Learning Mobile Security through Build, Fortify, and Attack",
+    "authors": ["J. O. Seo", "E. Wen", "Y. C. Tu"],
+    "venue": "ACM ITiCSE 2026"
+  },
+  {
+    "title": "RustBuildEq: A Benchmark for Binary Equivalence under Build Variability",
+    "authors": ["E. Wen", "C. Ni", "V. Terragni", "J. Dietrich"],
+    "venue": "ACM AIware 2026"
+  },
+  {
+    "title": "Can LLMs Produce Better Object-Oriented Designs than Human-Involved Development?",
+    "authors": ["Z. Zhang", "E. Wen", "E. Tempero"],
+    "venue": "arXiv preprint arXiv:2605.19901"
+  },
+  {
+    "title": "Evaluation of 3D Locomotion in Cycling-Based VR Exergames",
+    "authors": ["D. Lange-Nawka", "E. Wen", "B. C. Wuensche"],
+    "venue": "Symposium Companion Proceedings 2026"
+  },
+  {
+    "title": "Optical Flow-Based Anticipatory Audio Cues for Cybersickness Mitigation in Passive Navigation VR Environments",
+    "authors": ["Y. Bao", "X. Wang", "E. Wen", "B. C. Wünsche"],
+    "venue": "Proceedings of the ACM on Computer Graphics and Interactive Techniques, vol. 9"
+  },
+  {
+    "title": "Analyzing Dependency Distribution Changes Arising from Code Smell Interactions",
+    "authors": ["Z. Zhang", "E. Wen", "E. Tempero"],
+    "venue": "MSR 2026"
+  },
+  {
+    "title": "Breaking Down Market Barriers: Distilled Prompt-Tuning Approach for Cross-Market Recommendation",
+    "authors": ["L. Zhang", "W. Lu", "H. Zhang", "E. Wen", "Z. Liang", "J. Wang"],
+    "venue": "AAAI 2026"
+  },
+  {
+    "title": "The Influence of Code Smells in Efferent Neighbors on Class Stability",
+    "authors": ["Z. Zhang", "E. Wen", "E. Tempero"],
+    "venue": "arXiv preprint arXiv:2602.12950"
+  },
+  {
+    "title": "Playsemble: Learning Low-Level Programming Through Interactive Games",
+    "authors": ["E. Wen", "P. Denny", "A. Luxton-Reilly", "S. Ma", "B. Sham", "C. Ni", "J. Seo", "Y. Yang"],
+    "venue": "arXiv preprint arXiv:2602.20167"
+  },
+  {
+    "title": "Rethinking Perplexity: Revealing the Impact of Input Length on Perplexity Evaluation in LLMs",
+    "authors": ["L. Cheng", "J. Wang", "Y. Gao", "E. Wen", "T. Dang", "H. Jia"],
+    "venue": "arXiv preprint arXiv:2602.04099"
+  }
+]

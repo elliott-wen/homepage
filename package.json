@@ -2,13 +2,17 @@
   "name": "elliottwen-homepage",
   "private": true,
   "type": "module",
-  "description": "Hand-written site; the build bundles and minifies it into _site/ for deployment.",
+  "description": "Elliott Wen homepage: a small Preact app; content lives in content/.",
   "scripts": {
+    "dev": "node scripts/build.mjs --dev",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/build.mjs && python3 -m http.server 8001 --bind 127.0.0.1 --directory _site"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "html-minifier-terser": "7.2.0"
+    "html-minifier-terser": "7.2.0",
+    "marked": "18.4.4",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4"
   }
 }

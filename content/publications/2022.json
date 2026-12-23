@@ -1,0 +1,37 @@
+[
+  {
+    "title": "SecretHunter: A Large-scale Secret Scanner for Public Git Repositories",
+    "authors": ["E. Wen", "J. Wang", "J. Dietrich"],
+    "venue": "IEEE TrustCom 2022"
+  },
+  {
+    "title": "VRhook: A Data Collection Tool for VR Motion Sickness Research",
+    "authors": ["E. Wen", "T. I. Kaluarachchi", "S. Siriwardhana", "V. Tang", "M. Billinghurst", "R. W. Lindeman", "R. Yao", "J. Lin", "S. Nanayakkara"],
+    "venue": "ACM UIST 2022"
+  },
+  {
+    "title": "WasmAndroid: A Cross-Platform Runtime for Native Programming Languages on Android",
+    "authors": ["E. Wen", "G. Weber", "S. Nanayakkara"],
+    "venue": "ACM Transactions on Embedded Computing Systems, vol. 22"
+  },
+  {
+    "title": "Troi: Towards Understanding Users' Perspectives to Mobile Automatic Emotion Recognition System in Their Natural Setting",
+    "authors": ["V. Dissanayake", "V. Tang", "D. S. Elvitigala", "E. Wen", "M. Wu", "S. Nanayakkara"],
+    "venue": "Proceedings of the ACM on Human-Computer Interaction (MobileHCI)"
+  },
+  {
+    "title": "Self-supervised Representation Fusion for Speech and Wearable Based Emotion Recognition",
+    "authors": ["V. Dissanayake", "S. Seneviratne", "H. Suriyaarachchi", "E. Wen", "S. Nanayakkara"],
+    "venue": "Interspeech 2022"
+  },
+  {
+    "title": "DSPBooster: Offloading Unmodified Mobile Applications to DSPs for Power-performance Optimal Execution",
+    "authors": ["E. Wen", "J. Shen"],
+    "venue": "IEEE COMPSAC 2022"
+  },
+  {
+    "title": "Sigrep: Toward Robust Wearable Emotion Recognition with Contrastive Representation Learning",
+    "authors": ["V. Dissanayake", "S. Seneviratne", "R. Rana", "E. Wen", "T. Kaluarachchi", "S. Nanayakkara"],
+    "venue": "IEEE Access, vol. 10"
+  }
+]

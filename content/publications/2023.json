@@ -1,0 +1,17 @@
+[
+  {
+    "title": "A Corneal Surface Reflections-Based Intelligent System for Lifelogging Applications",
+    "authors": ["T. Kaluarachchi", "S. Siriwardhana", "E. Wen", "S. Nanayakkara"],
+    "venue": "International Journal of Human–Computer Interaction, vol. 39"
+  },
+  {
+    "title": "WasmSlim: Optimizing WebAssembly Binary Distribution via Automatic Module Splitting",
+    "authors": ["E. Wen", "J. Dietrich"],
+    "venue": "IEEE SANER 2023"
+  },
+  {
+    "title": "Improving the Domain Adaptation of Retrieval Augmented Generation (RAG) Models for Open Domain Question Answering",
+    "authors": ["S. Siriwardhana", "R. Weerasekera", "E. Wen", "T. Kaluarachchi", "R. Rana", "S. Nanayakkara"],
+    "venue": "Transactions of the Association for Computational Linguistics, vol. 11"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Keep Me Updated: An Empirical Study of Proprietary Vendor Blobs in Android Firmware",
+    "authors": ["E. Wen", "J. Shen", "B. Wuensche"],
+    "venue": "IEEE ICPADS 2024"
+  },
+  {
+    "title": "Keep Me Updated: An Empirical Study on Embedded JavaScript Engines in Android Apps",
+    "authors": ["E. Wen", "J. Zhou", "X. Luo", "G. Russello", "J. Dietrich"],
+    "venue": "MSR 2024"
+  },
+  {
+    "title": "VR.net: A Real-world Dataset for Virtual Reality Motion Sickness Research",
+    "authors": ["E. Wen", "C. Gupta", "P. Sasikumar", "M. Billinghurst", "J. Wilmott", "E. Skow", "A. Dey", "S. Nanayakkara"],
+    "venue": "IEEE Transactions on Visualization and Computer Graphics (IEEE VR 2024)",
+    "award": "Best Paper"
+  },
+  {
+    "title": "BinEq: A Benchmark of Compiled Java Programs to Assess Alternative Builds",
+    "authors": ["J. Dietrich", "T. White", "M. M. Abdollahpour", "E. Wen", "B. Hassanshahi"],
+    "venue": "ACM SCORED 2024"
+  },
+  {
+    "title": "Striving for Authentic and Sustained Technology Use in the Classroom: Lessons Learned from a Longitudinal Evaluation of a Sensor-Based Science Education Platform",
+    "authors": ["Y. Chua", "S. Cooray", "J. P. Forero Cortes", "P. Denny", "S. Dupuch", "D. L. Garbett", "et al."],
+    "venue": "International Journal of Human–Computer Interaction, vol. 40"
+  }
+]

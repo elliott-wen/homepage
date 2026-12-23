@@ -1,67 +1,78 @@
 # Elliott Wen's homepage
 
-Plain hand-written HTML, CSS and JavaScript in a Windows 98 style. No framework, no build step.
+A Windows 98 style desktop, built as a small single-page app with [Preact](https://preactjs.com/)
+(a 4 KB alternative to React). Pages are pre-rendered at build time, so the site is readable
+without JavaScript and search engines see everything.
+
+## Editing content
+
+Everything you normally change lives in `content/`, one small file per thing:
 
 ```
-index.html            home page: desktop and one browser window (profile, then blog list and publications)
-404.html              "illegal operation" error page
-blog/                 one HTML file per blog post
-templates/post.html   starting point for a new post (not deployed)
-css/
-  base.css            colours, bevels, buttons, group boxes
-  window.css          window frame, title bar, status bar
-  browser.css         web-browser toolbar and address bar
-  desktop.css         desktop icons, taskbar, Start menu, window-manager layout
-  home.css            profile, publication list, blog post list
-  article.css         blog post text (shared by post pages and the home page)
-  post.css            blog post page layout
-js/
-  main.js             home page entry point
-  post.js             blog post page entry point
-  windows.js          window manager (focus, drag, minimize/maximize, tiling)
-  start-menu.js       Start menu (with submenus) and shut-down screen
-  browser.js          browser toolbar buttons and status bar
-  blog.js             opens posts inside the home page window (Back/Forward/Home)
-  clock.js            taskbar clock
-assets/
-  icons.svg           shared pixel icons, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
-  img/profile.webp    profile photo
+content/
+  site.json                 site title, description, blog intro line
+  profile.json              name, title, photo, research interests, about, links
+  publications/2026.json    one file per year (add 2028.json when the year comes)
+  blog/<name>.md            one file per blog post, in Markdown
+  blog/_template.md         copy this to start a new post (files starting with _ are not published)
 ```
 
-## Adding a blog post
+**A new post:** copy `content/blog/_template.md` to `content/blog/<name>.md` (lowercase, dashes),
+fill in the header (`title`, `date`, `description`) and write the post. It appears in the blog
+list automatically, newest first; the preview is the post's opening paragraphs. HTML comments
+(`<!-- ... -->`) are notes to yourself and are never published.
 
-1. Copy `templates/post.html` to `blog/<name>.html` and write the post.
-2. Add an item for it to the blog post list in `index.html` (newest first).
-   The home page previews each post with its opening paragraphs (about 400 characters);
-   the one-line summary in that item is only shown if the preview cannot load.
+**A new paper:** add an entry at the top of that year's file:
 
-## Previewing
-
-The scripts are ES modules, so open the site through a local web server rather than as a file:
-
-```
-python3 -m http.server 8000
-```
-
-then visit http://127.0.0.1:8000/. This serves the readable source directly; no build needed while editing.
-
-To see the minified version that gets deployed:
-
-```
-npm ci            # once, installs the pinned build tools
-npm run preview   # builds _site/ and serves it on http://127.0.0.1:8001/
+```json
+{
+  "title": "Paper title",
+  "authors": ["A. Author", "E. Wen", "B. Author"],
+  "venue": "ICSE 2027",
+  "award": "Best Paper",
+  "links": [{"label": "PDF", "url": "https://..."}]
+}
 ```
 
-## Building and deploying
+`award` and `links` are optional. The name matching `authorName` in `profile.json` is shown in bold.
 
-`scripts/build.mjs` produces `_site/`:
+## Working on the site
 
-- each page's stylesheets are combined into one minified CSS file,
-- each page's script is bundled and minified with esbuild (shared code goes into a chunk),
-- output files are named by content hash, so caches never serve a stale mix,
-- the HTML is minified (authoring comments are removed),
-- `assets/` and `.nojekyll` are copied as they are; `templates/` is not deployed.
+```
+npm ci          # once: installs the pinned tools
+npm run dev     # http://127.0.0.1:8000/ - rebuilds and reloads when src/, css/ or content/ change
+npm run build   # production build into _site/
+npm run preview # build, then serve _site/ on http://127.0.0.1:8001/
+```
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which installs the tools with `npm ci`,
-runs the build, and publishes `_site/` to the `gh-pages` branch that serves https://www.elliottwen.info.
-Pull requests run the build only.
+Changes to `scripts/` need the dev server restarted.
+
+## Code layout
+
+```
+src/
+  main.jsx                  browser entry: styles, then start the app
+  prerender.jsx             build-time rendering of pages to HTML
+  App.jsx                   the desktop: browser window, taskbar, Start menu; routing
+  index.html                page template
+  lib/content.js            access to the content (generated from content/)
+  lib/route.js              routes in the URL hash (#blog/<name>, #publications)
+  lib/useWindowManager.js   window focus, drag, minimize/maximize, tiling
+  components/               Window, BrowserWindow, Taskbar, StartMenu, Clock, DesktopIcons, Shutdown, Icon
+  pages/                    Profile, BlogList, Publications, PostView
+css/                        styles, one file per area (base, window, browser, desktop, home, article)
+assets/                     icons.svg (pixel icons), img/profile.webp
+404.html                    the "illegal operation" error page
+scripts/
+  build.mjs                 build and dev server (esbuild)
+  content.mjs               reads content/: Markdown, front matter, publication files
+```
+
+## Deploying
+
+Pushing to `master` runs `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, then publishes
+`_site/` to the `gh-pages` branch that serves https://www.elliottwen.info. Pull requests run the
+build only. Built files are named by content hash, so caches never serve a stale mix, and each
+post's text is its own small file, downloaded only when the post is opened.
+
+Old post links (`/blog/<name>.html`) still work: each post also gets a pre-rendered page there.

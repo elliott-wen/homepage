@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Mind the Gap: Revealing Inconsistencies Across Heterogeneous AI Accelerators",
+    "authors": ["E. Wen", "S. Ma", "E. Tempero", "B. Sham", "Y. Sun", "H. Jia", "D. Luo", "J. Hua", "J. Dietrich", "et al."],
+    "venue": "IEEE MSN 2025"
+  },
+  {
+    "title": "Evaluating Human Perception of Automatically Created Synthetic Road Networks that Integrate Real-World Cost Factors and Terrain Features",
+    "authors": ["T. Cui", "B. Goh", "N. Huang", "A. Liang", "B. Xiang", "S. Hooper", "E. Wen", "B. C. Wünsche"],
+    "venue": "IVCNZ 2025"
+  },
+  {
+    "title": "Cybersickness in VR: State-of-the-Art and Future Research Agenda",
+    "authors": ["Y. Bao", "E. Wen", "X. Wang", "B. C. Wünsche"],
+    "venue": "IVCNZ 2025"
+  },
+  {
+    "title": "Cross-Domain Analysis of Cybersickness and Motion Sickness Mitigation Strategies",
+    "authors": ["Y. Bao", "E. Wen", "X. Wang", "B. C. Wünsche"],
+    "venue": "IVCNZ 2025"
+  },
+  {
+    "title": "VRScout: Towards Real-Time, Autonomous Testing of Virtual Reality Games",
+    "authors": ["Y. Wu", "Y. Sun", "B. Wünsche", "W. Fan", "J. Wang", "E. Wen"],
+    "venue": "IVCNZ 2025"
+  },
+  {
+    "title": "Do Visual Details Matter? The Effect of Different Representations of Avatar Performance in an Immersive Rowing Exergame on User Performance and Motivation",
+    "authors": ["P. Li", "H. Lu", "G. Li", "J. Yin", "J. Yang", "Z. Wang", "D. C. Lange-Nawka", "E. Wen", "et al."],
+    "venue": "Health Informatics and Knowledge Management (HIKM) 2025"
+  },
+  {
+    "title": "INT-Source: Topology-Adaptive In-Band Network-Wide Telemetry",
+    "authors": ["F. Li", "Q. Yuan", "Y. Lai", "Z. Guo", "E. Wen", "T. Pan", "X. Wang", "J. Cao"],
+    "venue": "IEEE Transactions on Networking, vol. 33"
+  },
+  {
+    "title": "Real-time Full-Body Interaction with AI Dance Models: Responsiveness to Contemporary Dance",
+    "authors": ["J. Zhou", "R. Weber", "E. Wen", "D. Lottridge"],
+    "venue": "ACM IUI 2025"
+  },
+  {
+    "title": "KernelVM: Teaching Linux Kernel Programming through a Browser-Based Virtual Machine",
+    "authors": ["E. Wen", "S. Ma", "P. Denny", "E. Tempero", "G. Weber", "Z. Yue"],
+    "venue": "ACM SIGCSE TS 2025",
+    "links": [{"label": "Demo", "url": "https://os.elliottwen.info/assignment4"}]
+  }
+]
