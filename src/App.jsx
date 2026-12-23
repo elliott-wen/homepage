@@ -96,7 +96,7 @@ export function App({ initialRoute = HOME, initialHtml = null, startRoute = null
               <PostView post={post || { title: route.slug, date: '', dateLong: '' }} html={html} author={profile.name} error={error || !post} />
             ) : (
               <div class="home-list">
-                {posts.length > 0 && <BlogList intro={site.blogIntro} posts={posts} onOpen={openPost} />}
+                <BlogList intro={site.blogIntro} posts={posts} onOpen={openPost} />
                 <Publications years={publications} me={profile.authorName} scholar={profile.links.scholar} />
               </div>
             )}
@@ -104,7 +104,7 @@ export function App({ initialRoute = HOME, initialHtml = null, startRoute = null
         </BrowserWindow>
       </main>
 
-      <StartMenu open={startOpen} onClose={() => setStartOpen(false)} links={profile.links} hasBlog={posts.length > 0}
+      <StartMenu open={startOpen} onClose={() => setStartOpen(false)} links={profile.links}
         onNavigate={showSection} onShutdown={() => setShutdown(true)} />
       <Taskbar wm={wm} windows={WINDOWS} startOpen={startOpen} onStart={() => setStartOpen(!startOpen)} />
       {shutdown && <Shutdown onWake={() => setShutdown(false)} />}

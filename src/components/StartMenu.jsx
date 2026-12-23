@@ -26,7 +26,7 @@ function Item({ icon, label, href = '#', onClick, close, setSub }) {
   );
 }
 
-export function StartMenu({ open, onClose, links, hasBlog, onNavigate, onShutdown }) {
+export function StartMenu({ open, onClose, links, onNavigate, onShutdown }) {
   const ref = useRef(null);
   const [sub, setSub] = useState(null); // 'programs' | 'documents' | null
   const close = () => { setSub(null); onClose(); };
@@ -75,7 +75,7 @@ export function StartMenu({ open, onClose, links, hasBlog, onNavigate, onShutdow
         </Sub>
         <Sub name="documents" icon="documents" label={<><u>D</u>ocuments</>} {...subProps}>
           <Item icon="folder" label="Publications" href="#publications" onClick={() => onNavigate('publications')} close={close} />
-          {hasBlog && <Item icon="notepad" label="Blog" href="#blog" onClick={() => onNavigate('blog')} close={close} />}
+          <Item icon="notepad" label="Blog" href="#blog" onClick={() => onNavigate('blog')} close={close} />
         </Sub>
         <li class="sep" role="separator" />
         <Item icon="shutdown" label={<>Sh<u>u</u>t Down...</>} onClick={onShutdown} close={close} setSub={setSub} />

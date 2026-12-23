@@ -1,7 +1,6 @@
 // Reads the editable content in content/ and turns it into data for the app.
 //
-//   content/site.json               site title, description, blog intro, showBlog
-//                                   (showBlog: false leaves every post out of the build)
+//   content/site.json               site title, description, blog intro
 //   content/profile.json            name, title, photo, interests, links
 //   content/publications/<year>.json  one small file per year
 //   content/blog/<slug>.md          one post per file, with a front-matter header
@@ -69,10 +68,8 @@ export async function loadContent() {
   const years = (await list('publications', '.json')).map((f) => f.replace('.json', '')).sort().reverse();
   const publications = await Promise.all(years.map(async (year) => ({ year, items: await readJson(`publications/${year}.json`) })));
 
-  // Files starting with _ (like _template.md) are not published, and with "showBlog": false
-  // in site.json no post is: no post pages, no blog list, nothing about posts in the app.
-  const files = site.showBlog === false ? [] : (await list('blog', '.md')).filter((f) => !f.startsWith('_'));
-  const posts = await Promise.all(files.map(loadPost));
+  // Files starting with _ (like _template.md) are not published.
+  const posts = await Promise.all((await list('blog', '.md')).filter((f) => !f.startsWith('_')).map(loadPost));
   posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
   return { site, profile, publications, posts };
