@@ -28,7 +28,7 @@ const contentPlugin = {
   setup(build) {
     build.onResolve({ filter: /^virtual:/ }, (args) => ({ path: args.path, namespace: 'content' }));
     build.onLoad({ filter: /.*/, namespace: 'content' }, async (args) => {
-      const { site, profile, publications, posts } = await loadContent();
+      const { site, profile, publications, posts } = await loadContent({ showHidden: DEV });
       const watchDirs = [CONTENT_DIR, path.join(CONTENT_DIR, 'blog'), path.join(CONTENT_DIR, 'publications')];
       const watchFiles = [
         ...['site.json', 'profile.json'].map((f) => path.join(CONTENT_DIR, f)),
@@ -108,7 +108,7 @@ async function writePage(file, { title, description, canonical, ogType = 'websit
 }
 
 async function writePages(files, render) {
-  const { site, posts } = await loadContent();
+  const { site, posts } = await loadContent({ showHidden: DEV });
   await writePage('index.html', {
     title: site.title, description: site.description, canonical: `${site.url}/`,
     app: render ? await render.renderHome() : '', files,

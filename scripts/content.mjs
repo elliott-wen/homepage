@@ -1,6 +1,8 @@
 // Reads the editable content in content/ and turns it into data for the app.
 //
-//   content/site.json               site title, description, blog intro
+//   content/site.json               site title, description, blog intro, showBlog
+//                                   (showBlog: false leaves every post out of the live site;
+//                                   the dev server still shows them)
 //   content/profile.json            name, title, photo, interests, links
 //   content/publications/<year>.json  one small file per year
 //   content/blog/<slug>.md          one post per file, with a front-matter header
@@ -62,14 +64,17 @@ export async function loadPost(file) {
   return { slug, title: meta.title, date: meta.date, description: meta.description || '', html, excerpt: excerptOf(html) };
 }
 
-export async function loadContent() {
+export async function loadContent({ showHidden = false } = {}) {
   const [site, profile] = await Promise.all([readJson('site.json'), readJson('profile.json')]);
 
   const years = (await list('publications', '.json')).map((f) => f.replace('.json', '')).sort().reverse();
   const publications = await Promise.all(years.map(async (year) => ({ year, items: await readJson(`publications/${year}.json`) })));
 
-  // Files starting with _ (like _template.md) are not published.
-  const posts = await Promise.all((await list('blog', '.md')).filter((f) => !f.startsWith('_')).map(loadPost));
+  // Files starting with _ (like _template.md) are not published, and with "showBlog": false
+  // in site.json no post is published: no post pages, no blog list, nothing about posts in the app.
+  // The dev server passes { showHidden: true } so the posts can still be read and edited locally.
+  const files = site.showBlog === false && !showHidden ? [] : (await list('blog', '.md')).filter((f) => !f.startsWith('_'));
+  const posts = await Promise.all(files.map(loadPost));
   posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
   return { site, profile, publications, posts };
