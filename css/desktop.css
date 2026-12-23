@@ -1,0 +1,245 @@
+/* Desktop: icons, taskbar, Start menu, shut-down screen, and the window-manager layout. */
+
+body.has-taskbar { padding-bottom: var(--taskbar-h); }
+
+/* ---------- Desktop icons ---------- */
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 8px 4px 4px;
+}
+.icon {
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon:visited { color: #fff; }
+.icon svg { width: 32px; height: 32px; }
+.icon span { padding: 0 2px; line-height: 1.3; }
+.icon:focus { outline: none; }
+.icon:focus span, .icon.selected span { background: var(--navy); outline: 1px dotted #ffff7f; }
+.icon:focus svg, .icon.selected svg { filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4); }
+
+/* ---------- Taskbar ---------- */
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  height: var(--taskbar-h);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  background: var(--face);
+  box-shadow: inset 0 1px var(--light), inset 0 2px var(--hilight);
+  user-select: none;
+}
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 5px 0 4px;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised);
+  flex-shrink: 0;
+}
+.start-button svg { width: 16px; height: 16px; }
+.start-button[aria-expanded="true"] { box-shadow: var(--pressed); padding: 1px 4px 0 5px; }
+.start-button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+
+.taskbar-divider { width: 2px; height: 22px; box-shadow: inset 1px 0 var(--shadow), inset -1px 0 var(--hilight); flex-shrink: 0; }
+
+.tasks { flex: 1; min-width: 0; display: flex; gap: 3px; }
+.task {
+  flex: 0 1 160px;
+  min-width: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised);
+  text-align: left;
+}
+.task svg { width: 16px; height: 16px; flex-shrink: 0; }
+.task span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task.active { box-shadow: var(--pressed); background: var(--dither); font-weight: bold; padding-top: 1px; }
+.task:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  box-shadow: var(--sunken-thin);
+  flex-shrink: 0;
+}
+.tray svg { width: 16px; height: 16px; }
+.clock { margin-left: 4px; white-space: nowrap; }
+
+/* ---------- Start menu ---------- */
+
+.start-menu {
+  position: fixed;
+  left: 2px;
+  bottom: calc(var(--taskbar-h) - 3px);
+  z-index: 1001;
+  display: flex;
+  min-width: 200px;
+  padding: 3px;
+  background: var(--face);
+  box-shadow: var(--raised);
+}
+.start-menu[hidden] { display: none; }
+.start-banner {
+  width: 22px;
+  background: linear-gradient(0deg, var(--navy), #1084d0);
+  color: #c0c0c0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+.start-banner span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+.start-banner b { color: #fff; margin-bottom: 4px; }
+.start-menu ul { margin: 0; padding: 0; list-style: none; flex: 1; }
+.start-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 24px 0 6px;
+  color: #000;
+  text-decoration: none;
+  cursor: default;
+}
+.start-menu a svg { width: 24px; height: 24px; }
+.start-menu a:hover, .start-menu a:focus { background: var(--navy); color: #fff; outline: none; }
+.start-menu .sep { height: 2px; margin: 3px 2px; box-shadow: inset 0 1px var(--shadow), inset 0 -1px var(--hilight); }
+
+/* Submenus (Programs, Documents) */
+.start-menu li { position: relative; }
+.start-menu .has-sub > a::after {
+  content: "";
+  margin-left: auto;
+  margin-right: -14px;
+  width: 4px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E") no-repeat;
+}
+.start-menu .has-sub > a:hover::after,
+.start-menu .has-sub > a:focus::after,
+.start-menu .has-sub.open > a::after { filter: invert(1); }
+.start-menu .has-sub.open > a { background: var(--navy); color: #fff; }
+.submenu {
+  display: none;
+  position: absolute;
+  left: calc(100% - 3px);
+  top: -3px;
+  min-width: 170px;
+  padding: 3px !important;
+  background: var(--face);
+  box-shadow: var(--raised);
+}
+.has-sub.open > .submenu { display: block; }
+@media (hover: hover) {
+  .has-sub:hover > .submenu { display: block; }
+  .has-sub:hover > a { background: var(--navy); color: #fff; }
+  .has-sub:hover > a::after { filter: invert(1); }
+}
+.submenu a { height: 24px; padding-right: 16px; }
+.submenu a svg { width: 16px; height: 16px; }
+
+/* ---------- Shut down screen ---------- */
+
+.shutdown {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000;
+  color: #ff8a00;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Arial Black", Arial, sans-serif;
+  cursor: default;
+}
+.shutdown[hidden] { display: none; }
+.shutdown p { margin: 0 0 24px; font-size: clamp(22px, 5vw, 44px); line-height: 1.3; }
+.shutdown small { color: #555; font-family: var(--ui-font); font-size: 12px; }
+
+/* ---------- Window-manager mode (wide screens; js/windows.js adds body.wm) ---------- */
+
+body.wm { overflow: hidden; height: 100vh; }
+body.wm .desktop {
+  position: fixed;
+  inset: 0 0 var(--taskbar-h) 0;
+  overflow: hidden;
+}
+body.wm .icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 12px 4px;
+  padding: 10px 6px;
+}
+body.wm .window {
+  position: absolute;
+  margin: 0;
+  resize: both;
+  overflow: hidden;
+  min-width: 260px;
+  min-height: 140px;
+}
+body.wm .window.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  resize: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 899px) {
+  .task { flex-basis: 120px; }
+}
+@media (max-width: 560px) {
+  .icon { width: 64px; }
+  .icon span { font-size: 11px; }
+  .tray svg { display: none; }
+  .tray { padding: 0 6px; }
+  .tasks .task svg { display: none; }
+}

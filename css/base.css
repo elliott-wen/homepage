@@ -1,0 +1,69 @@
+/* Base: colours, bevels, page defaults and the common controls (buttons, group boxes). */
+
+:root {
+  --face: #c0c0c0;
+  --light: #dfdfdf;
+  --hilight: #ffffff;
+  --shadow: #808080;
+  --dark: #0a0a0a;
+  --navy: #000080;
+  --desktop: #3a6ea5; /* Windows 2000 desktop blue */
+  --taskbar-h: 30px;
+  --ui-font: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "DejaVu Sans", Arial, sans-serif;
+
+  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hilight), inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+  --pressed: inset -1px -1px var(--hilight), inset 1px 1px var(--dark), inset -2px -2px var(--light), inset 2px 2px var(--shadow);
+  --sunken: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --sunken-thin: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow);
+  --flat-hover: inset -1px -1px var(--shadow), inset 1px 1px var(--hilight);
+  --flat-pressed: inset 1px 1px var(--shadow), inset -1px -1px var(--hilight);
+  --dither: repeating-conic-gradient(var(--face) 0 25%, var(--hilight) 0 50%) 0 0 / 2px 2px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  background: var(--desktop);
+  color: #000;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 100vh;
+  -webkit-font-smoothing: none;
+}
+
+a { color: #0000ff; }
+a:visited { color: #800080; }
+svg { shape-rendering: crispEdges; }
+button { font: inherit; color: inherit; }
+
+.sunken { background: #fff; box-shadow: var(--sunken); padding: 2px; }
+
+/* Push button */
+.button {
+  display: inline-block;
+  text-align: center;
+  min-width: 75px;
+  height: 23px;
+  line-height: 23px;
+  padding: 0 12px;
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: #000;
+  text-decoration: none;
+  border: 0;
+  cursor: default;
+}
+.button:visited { color: #000; }
+.button:active { box-shadow: var(--pressed); padding: 1px 11px 0 13px; }
+.button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+
+/* Group box */
+fieldset {
+  margin: 0 0 10px;
+  padding: 6px 10px 8px;
+  border: 0;
+  box-shadow: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--shadow), inset 2px 2px var(--hilight);
+}
+legend { padding: 0 3px; background: #fff; }
