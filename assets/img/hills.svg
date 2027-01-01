@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" preserveAspectRatio="none">
+  <path fill="#fff" opacity=".13" d="M0 80Q110 93 194 126T430 150Q570 150 700 110T900 81V180H0Z"/>
+  <path fill="#125893" opacity=".38" d="M0 121Q90 102 201 131T492 162Q680 132 750 128T900 91V180H0Z"/>
+  <path fill="#104f85" opacity=".55" d="M0 135Q110 131 230 161T602 156Q760 123 900 141V180H0Z"/>
+</svg>
