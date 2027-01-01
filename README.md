@@ -1,6 +1,6 @@
 # Elliott Wen's homepage
 
-A Windows 98 style desktop, built as a small single-page app with [Preact](https://preactjs.com/)
+A classic WordPress-inspired blog built with [Preact](https://preactjs.com/)
 (a 4 KB alternative to React). Pages are pre-rendered at build time, so the site is readable
 without JavaScript and search engines see everything.
 
@@ -10,7 +10,7 @@ Everything you normally change lives in `content/`, one small file per thing:
 
 ```
 content/
-  site.json                 site title, description, blog intro line
+  site.json                 site title, description, tagline
   profile.json              name, title, photo, research interests, about, links
   publications/2026.json    one file per year (add 2028.json when the year comes)
   blog/<name>.md            one file per blog post, in Markdown
@@ -53,16 +53,14 @@ Changes to `scripts/` need the dev server restarted.
 src/
   main.jsx                  browser entry: styles, then start the app
   prerender.jsx             build-time rendering of pages to HTML
-  App.jsx                   the desktop: browser window, taskbar, Start menu; routing
+  App.jsx                   shared masthead, navigation, sidebar and footer
   index.html                page template
   lib/content.js            access to the content (generated from content/)
   lib/route.js              routes in the URL hash (#blog/<name>, #publications)
-  lib/useWindowManager.js   window focus, drag, minimize/maximize, tiling
-  components/               Window, BrowserWindow, Taskbar, StartMenu, Clock, DesktopIcons, Shutdown, Icon
   pages/                    Profile, BlogList, Publications, PostView
-css/                        styles, one file per area (base, window, browser, desktop, home, article)
-assets/                     icons.svg (pixel icons), img/profile.webp
-404.html                    the "illegal operation" error page
+css/base.css                responsive blog theme and article styles
+assets/img/                 profile portrait and masthead artwork
+404.html                    page for missing URLs
 scripts/
   build.mjs                 build and dev server (esbuild)
   content.mjs               reads content/: Markdown, front matter, publication files

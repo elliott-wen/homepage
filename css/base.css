@@ -1,69 +1,113 @@
-/* Base: colours, bevels, page defaults and the common controls (buttons, group boxes). */
-
+* { box-sizing: border-box }
 :root {
-  --face: #c0c0c0;
-  --light: #dfdfdf;
-  --hilight: #ffffff;
-  --shadow: #808080;
-  --dark: #0a0a0a;
-  --navy: #000080;
-  --desktop: #3a6ea5; /* Windows 2000 desktop blue */
-  --taskbar-h: 30px;
-  --ui-font: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "DejaVu Sans", Arial, sans-serif;
-
-  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hilight), inset -2px -2px var(--shadow), inset 2px 2px var(--light);
-  --pressed: inset -1px -1px var(--hilight), inset 1px 1px var(--dark), inset -2px -2px var(--light), inset 2px 2px var(--shadow);
-  --sunken: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
-  --sunken-thin: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow);
-  --flat-hover: inset -1px -1px var(--shadow), inset 1px 1px var(--hilight);
-  --flat-pressed: inset 1px 1px var(--shadow), inset -1px -1px var(--hilight);
-  --dither: repeating-conic-gradient(var(--face) 0 25%, var(--hilight) 0 50%) 0 0 / 2px 2px;
+  --body-font: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --ui-font: Tahoma, Verdana, Geneva, sans-serif;
+  --heading-font: "Trebuchet MS", "Lucida Grande", Arial, sans-serif;
 }
-
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-
 body {
-  background: var(--desktop);
-  color: #000;
-  font-family: var(--ui-font);
-  font-size: 12px;
-  line-height: 1.4;
-  min-height: 100vh;
-  -webkit-font-smoothing: none;
+  margin: 0;
+  background: #e7e7e7;
+  color: #333;
+  font: 14px/1.6 var(--body-font);
 }
-
-a { color: #0000ff; }
-a:visited { color: #800080; }
-svg { shape-rendering: crispEdges; }
-button { font: inherit; color: inherit; }
-
-.sunken { background: #fff; box-shadow: var(--sunken); padding: 2px; }
-
-/* Push button */
-.button {
-  display: inline-block;
+.page {
+  max-width: 908px;
+  margin: 24px auto;
+  background: white;
+  border: 1px solid #bcbcbc;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0002;
+  padding: 7px;
+}
+a { color: #176ca6; text-decoration: none }
+a:hover, a:focus-visible { text-decoration: underline; color: #094675 }
+header {
+  --sky: linear-gradient(#80bce5, #2879b6 72%, #19659f);
+  background: #2879b6 center / 100% 100%;
+  border-radius: 6px 6px 0 0;
+  min-height: clamp(120px, 16vw, 150px);
+  display: grid;
+  align-content: center;
   text-align: center;
-  min-width: 75px;
-  height: 23px;
-  line-height: 23px;
-  padding: 0 12px;
-  background: var(--face);
-  box-shadow: var(--raised);
-  color: #000;
-  text-decoration: none;
-  border: 0;
-  cursor: default;
+  padding: 14px;
+  color: white;
+  font: 13px/1.5 var(--ui-font);
+  text-shadow: 0 1px 2px #154e78;
 }
-.button:visited { color: #000; }
-.button:active { box-shadow: var(--pressed); padding: 1px 11px 0 13px; }
-.button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
-
-/* Group box */
-fieldset {
-  margin: 0 0 10px;
-  padding: 6px 10px 8px;
-  border: 0;
-  box-shadow: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--shadow), inset 2px 2px var(--hilight);
+header a, header a:hover, header a:focus-visible {
+  color: white;
+  font: bold clamp(32px, 6vw, 44px)/1.25 var(--heading-font);
+  letter-spacing: -1.5px;
 }
-legend { padding: 0 3px; background: #fff; }
+nav, footer {
+  background: linear-gradient(#fafafa, #eaeaea);
+  border: 1px solid #ddd;
+  font: 12px/1.5 var(--ui-font);
+  text-align: center;
+}
+nav { display: flex; justify-content: center }
+nav a { padding: 8px 20px; font-weight: bold; border-left: 1px solid #ddd }
+nav a:last-child { border-right: 1px solid #ddd }
+nav a:hover { background: white }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 222px;
+  gap: 38px;
+  margin: 30px 32px 48px;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { font-family: var(--heading-font); line-height: 1.2; color: #282828 }
+h1, h2 { margin: 0; font-size: 23px; letter-spacing: -.65px }
+h2 a { color: inherit }
+h3 { margin-bottom: 8px }
+article { border-bottom: 1px dotted #bbb; padding-bottom: 24px; margin-bottom: 26px }
+.post-meta { font: 11px/1.5 var(--body-font); color: #707070; margin: 5px 0 14px }
+article p { margin: 0 0 12px }
+.more { font: bold 12px var(--ui-font) }
+aside {
+  border-left: 1px dotted #bbb;
+  padding-left: 22px;
+  font: 12px/1.55 var(--ui-font);
+  align-self: start;
+}
+aside h2 {
+  clear: both;
+  font-size: 16px;
+  letter-spacing: -.3px;
+  margin: 26px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+}
+#about h2:first-child, aside p { margin-top: 0 }
+.identity { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; line-height: 1.4 }
+.identity img { flex: none; padding: 3px; border: 1px solid #ccc; object-fit: cover }
+.identity strong { display: block; font-size: 14px; margin-bottom: 3px }
+aside ul, .publications ul { list-style: none; padding: 0; margin: 0 }
+aside li { padding-left: 14px; margin-bottom: 5px }
+aside li::before { content: "»"; color: #858585; float: left; margin-left: -14px }
+.publications { font: 13px/1.6 var(--body-font) }
+.publications li { margin-bottom: 18px }
+.publications h3 { color: #176ca6; border-bottom: 1px dotted #ccc }
+.award { color: #885500 }
+footer { padding: 14px; color: #666; border-radius: 0 0 6px 6px }
+.missing { padding: 40px }
+.post-body img { max-width: 100%; height: auto }
+blockquote { margin: 1em; padding-left: 16px; border-left: 4px solid #ddd; color: #555 }
+code, pre { background: #f4f4f4; font-family: "Courier New", Courier, monospace; font-size: 14px }
+pre, table { display: block; overflow-x: auto }
+pre { padding: 12px }
+table { border-collapse: collapse }
+td, th { border: 1px solid #ccc; padding: 5px }
+.video { margin: 20px 0; text-align: center }
+.video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin: auto; border: 0 }
+.video.vertical iframe { width: min(100%, 360px); aspect-ratio: 9/16 }
+figcaption { font: 12px/1.5 var(--ui-font) }
+@media (max-width: 720px) {
+  .page { margin: 0; border: none; padding: 4px }
+  nav a { flex: auto; padding: 9px 2px }
+  .columns { grid-template-columns: minmax(0,1fr); margin: 24px 16px }
+  aside { border: none; padding: 0 }
+  body { font-size: 15px }
+  aside, nav, footer { font-size: 13px }
+  .post-meta { font-size: 12px }
+}

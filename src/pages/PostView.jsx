@@ -1,4 +1,3 @@
-// One blog post, shown inside the browser window.
 export function PostView({ post, html, author, error }) {
   if (error) {
     return (
@@ -14,7 +13,7 @@ export function PostView({ post, html, author, error }) {
     <div class="blog-post">
       <article class="article">
         <h1>{post.title}</h1>
-        <p class="post-meta">{author} · <time datetime={post.date}>{post.dateLong}</time></p>
+        <p class="post-meta">Posted on <time datetime={post.date}>{post.dateLong}</time> by {author}</p>
         <div class="post-body" dangerouslySetInnerHTML={{ __html: html || '' }} />
       </article>
     </div>

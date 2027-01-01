@@ -1,6 +1,6 @@
 // Reads the editable content in content/ and turns it into data for the app.
 //
-//   content/site.json               site title, description, blog intro, showBlog
+//   content/site.json               site title, description, tagline, showBlog
 //                                   (showBlog: false leaves every post out of the live site;
 //                                   the dev server still shows them)
 //   content/profile.json            name, title, photo, interests, links
