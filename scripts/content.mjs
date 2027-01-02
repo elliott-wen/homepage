@@ -67,7 +67,8 @@ export async function loadPost(file) {
 export async function loadContent({ showHidden = false } = {}) {
   const [site, profile] = await Promise.all([readJson('site.json'), readJson('profile.json')]);
 
-  const years = (await list('publications', '.json')).map((f) => f.replace('.json', '')).sort().reverse();
+  const years = (await list('publications', '.json')).map((f) => f.replace('.json', ''))
+    .filter((year) => Number(year) >= 2024).sort().reverse();
   const publications = await Promise.all(years.map(async (year) => ({ year, items: await readJson(`publications/${year}.json`) })));
 
   // Files starting with _ (like _template.md) are not published, and with "showBlog": false
